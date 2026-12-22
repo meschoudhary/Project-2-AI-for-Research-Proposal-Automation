@@ -1,0 +1,2 @@
+[console_scripts]
+research-proposal = research_proposal.cli:main

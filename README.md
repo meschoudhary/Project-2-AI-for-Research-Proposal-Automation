@@ -78,6 +78,31 @@ These findings illustrate the intended role of the system: accelerate discovery 
 | `config.json` | Local model/API configuration expected by the notebook |
 | `chroma_db/` | Local generated vector database; intentionally ignored by Git |
 
+### Modular Python application
+
+The notebook is also organized as a runnable Python package. Each area has a focused module:
+
+| Module | Responsibility |
+|---|---|
+| `research_proposal/config.py` | Paths, settings, and API configuration |
+| `research_proposal/models.py` | Chat and embedding model construction |
+| `research_proposal/documents.py` | NOFO, template, and research-paper PDF loading |
+| `research_proposal/retrieval.py` | Chunk indexing and Chroma semantic retrieval |
+| `research_proposal/prompts.py` | Prompt construction for every LLM stage |
+| `research_proposal/workflow.py` | End-to-end orchestration and output generation |
+| `research_proposal/cli.py` | Command-line entry point |
+
+Install dependencies and run the entire workflow from the project root:
+
+```powershell
+python -m pip install -r requirements.txt
+python -m research_proposal.cli
+# equivalent:
+python -m research_proposal
+```
+
+Use `--idea 1` through `--idea 5` to select the generated idea, or `--reuse-index` to reuse an existing Chroma index. The workflow writes `Research Proposal First Draft.pdf` and prints the structured evaluation. Credentials may be supplied through environment variables or the existing local `config.json`.
+
 ## Methodology
 
 ### 1. Read the funding opportunity
@@ -115,7 +140,7 @@ The selected idea, retrieved evidence, NOFO, and proposal template are supplied 
 
 ### Prerequisites
 
-- Python 3.10 or later
+- Python 3.10, 3.11, or 3.12 (Python 3.11 or 3.12 recommended; Chroma's ONNX dependency is not yet available for Python 3.15)
 - Jupyter Notebook or JupyterLab
 - Access to an OpenAI-compatible chat and embedding endpoint
 - Sufficient storage for the PDF corpus and locally generated embeddings

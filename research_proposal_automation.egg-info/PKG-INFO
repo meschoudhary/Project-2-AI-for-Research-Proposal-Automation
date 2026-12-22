@@ -1,0 +1,15 @@
+Metadata-Version: 2.4
+Name: research-proposal-automation
+Version: 1.0.0
+Summary: Modular AI-assisted research proposal automation workflow
+Requires-Python: >=3.10
+Requires-Dist: langchain-openai==0.3.27
+Requires-Dist: langchain-core==0.3.68
+Requires-Dist: langchain==0.3.26
+Requires-Dist: langchain-community==0.3.20
+Requires-Dist: langchain-chroma==0.2.4
+Requires-Dist: langchain-text-splitters
+Requires-Dist: pypdf==5.4.0
+Requires-Dist: chromadb==1.5.9
+Requires-Dist: tiktoken==0.14.0
+Requires-Dist: markdown-pdf==1.7
